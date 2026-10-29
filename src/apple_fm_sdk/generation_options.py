@@ -278,11 +278,11 @@ class GenerationOptions:
             sampling_dict = {"mode": self.sampling.mode_type.value}
             if self.sampling.mode_type == SamplingModeType.RANDOM:
                 if self.sampling.top is not None:
-                    sampling_dict["top_k"] = str(self.sampling.top)
+                    sampling_dict["top_k"] = self.sampling.top
                 if self.sampling.probability_threshold is not None:
-                    sampling_dict["top_p"] = str(self.sampling.probability_threshold)
+                    sampling_dict["top_p"] = self.sampling.probability_threshold
                 if self.sampling.seed is not None:
-                    sampling_dict["seed"] = str(self.sampling.seed)
+                    sampling_dict["seed"] = self.sampling.seed
             result["sampling"] = sampling_dict
 
         if self.temperature is not None:
