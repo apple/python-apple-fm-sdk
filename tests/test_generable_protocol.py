@@ -298,3 +298,70 @@ def test_valid_class_with_optional_fields():
     schema = ValidWithOptional.generation_schema()
     assert schema is not None
     print("✓ Valid class with Optional fields works correctly")
+
+
+def test_decorator_description_in_schema():
+    """Test that the @fm.generable description becomes the schema's description."""
+    print("\n=== Testing Decorator Description in Schema ===")
+
+    @fm.generable("A cat's profile")
+    class DescribedCat:
+        name: str
+        age: int
+
+    schema = DescribedCat.generation_schema()
+    assert schema.description == "A cat's profile"
+    assert schema.to_dict().get("description") == "A cat's profile"
+    print("✓ Decorator description appears in the schema")
+
+
+def test_explicit_description_overrides_decorator():
+    """Test that an explicit description argument overrides the decorator's."""
+    print("\n=== Testing Explicit Description Override ===")
+
+    @fm.generable("A cat's profile")
+    class OverriddenCat:
+        name: str
+
+    schema = OverriddenCat.generation_schema(description="A dog's profile")
+    assert schema.description == "A dog's profile"
+    assert schema.to_dict().get("description") == "A dog's profile"
+    print("✓ Explicit description overrides the decorator description")
+
+
+def test_no_description_in_schema_by_default():
+    """Test that a generable without a description has no schema description."""
+    print("\n=== Testing No Description by Default ===")
+
+    @fm.generable
+    class PlainCat:
+        name: str
+
+    @fm.generable()
+    class PlainCatParens:
+        name: str
+
+    for cls in (PlainCat, PlainCatParens):
+        schema = cls.generation_schema()
+        assert schema.description is None
+        assert "description" not in schema.to_dict()
+    print("✓ No description when none is given")
+
+
+def test_nested_decorator_description_in_schema():
+    """Test that a referenced generable's decorator description reaches its definition."""
+    print("\n=== Testing Nested Decorator Description in Schema ===")
+
+    @fm.generable("A cat's age")
+    class NestedAge:
+        years: int
+
+    @fm.generable("A cat's profile")
+    class NestedCat:
+        name: str
+        age: NestedAge
+
+    schema_dict = NestedCat.generation_schema().to_dict()
+    assert schema_dict.get("description") == "A cat's profile"
+    assert schema_dict["$defs"]["NestedAge"].get("description") == "A cat's age"
+    print("✓ Nested decorator description appears in the referenced definition")
