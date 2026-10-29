@@ -96,12 +96,18 @@ def test_sampling_mode_greedy():
 
 def test_sampling_mode_random_no_constraints():
     """Test creating random SamplingMode without constraints."""
-    sampling = fm.SamplingMode.random(seed=42)
+    sampling = fm.SamplingMode.random()
 
     assert sampling.mode_type == "random"
     assert sampling.top is None
     assert sampling.probability_threshold is None
-    assert sampling.seed == 42
+    assert sampling.seed is None
+
+
+def test_sampling_mode_random_seed_without_constraint_error():
+    """Test that a seed without top or probability_threshold raises ValueError."""
+    with pytest.raises(ValueError, match="seed.*requires.*top.*probability_threshold"):
+        fm.SamplingMode.random(seed=42)
 
 
 def test_sampling_mode_random_with_top():
@@ -218,7 +224,7 @@ def test_sampling_mode_dataclass_behavior():
     assert sampling1 == sampling2
 
     # Different sampling modes should not be equal
-    sampling3 = fm.SamplingMode.random(seed=42)
+    sampling3 = fm.SamplingMode.random(top=50, seed=42)
     assert sampling1 != sampling3
 
 
