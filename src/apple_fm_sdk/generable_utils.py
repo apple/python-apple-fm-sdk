@@ -352,6 +352,10 @@ def generation_schema(cls_inner, description: Optional[str] = None) -> Generatio
         )
         properties.append(prop)
 
+    # Fall back to the description passed to the @generable decorator
+    if description is None:
+        description = getattr(cls_inner, "_generable_description", None)
+
     return GenerationSchema(
         type_class=cls_inner,
         description=description,
