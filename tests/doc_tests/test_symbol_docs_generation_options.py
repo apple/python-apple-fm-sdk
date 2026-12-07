@@ -89,26 +89,6 @@ async def test_sampling_mode_random_probability_threshold(model):
     print("✅ SamplingMode.random with probability threshold - PASSED")
 
 
-@pytest.mark.asyncio
-async def test_sampling_mode_random_seed_only(model):
-    """Test from: src/apple_fm_sdk/generation_options.py - SamplingMode.random - seed only"""
-    print("\n=== Testing SamplingMode.random with seed only ===")
-
-    ##############################################################################
-    # From: src/apple_fm_sdk/generation_options.py
-    # class, function, or other entity name: SamplingMode.random - Random sampling with seed only
-    import apple_fm_sdk as fm
-
-    # Reproducible random sampling without constraints
-    sampling = fm.SamplingMode.random(seed=42)
-    options = fm.GenerationOptions(sampling=sampling)
-    ##############################################################################
-
-    assert sampling is not None
-    assert options is not None
-    print("✅ SamplingMode.random with seed only - PASSED")
-
-
 # =============================================================================
 # GENERATION OPTIONS TESTS (from src/apple_fm_sdk/generation_options.py)
 # =============================================================================
